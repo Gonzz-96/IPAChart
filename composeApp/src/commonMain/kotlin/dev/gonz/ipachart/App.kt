@@ -59,7 +59,7 @@ fun App() {
                     IPAChartScreen(ipaChart = ipaChart)
                 }
                 composable<PhonemeFilteringRoute> {
-                    PhonemeFilteringScreen()
+                    PhonemeFilteringScreen(ipaChart = ipaChart)
                 }
             }
         }

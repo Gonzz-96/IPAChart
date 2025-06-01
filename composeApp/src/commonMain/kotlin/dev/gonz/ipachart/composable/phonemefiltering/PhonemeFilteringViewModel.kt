@@ -3,16 +3,34 @@ package dev.gonz.ipachart.composable.phonemefiltering
 import androidx.lifecycle.ViewModel
 import dev.gonz.ipachart.domain.ArticulationMode
 import dev.gonz.ipachart.domain.ArticulationPoint
+import dev.gonz.ipachart.domain.IPAChart
 import dev.gonz.ipachart.domain.Sonority
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
-class PhonemeFilteringViewModel : ViewModel() {
+class PhonemeFilteringViewModel(
+    ipaChart: IPAChart,
+) : ViewModel() {
 
     private val _model = MutableStateFlow(PhonemeFilteringUIModel())
     val model: StateFlow<PhonemeFilteringUIModel>
         get() = _model
+
+    val phonemes = model.map {
+        val modeFilteredPhonemes = it.selectedArticulationModeFilters.flatMap { mode ->
+            ipaChart.modeIndexedMap[mode]!!
+        }
+        val pointFilteredPhonemes = it.selectedArticulationPointFilters.flatMap { point ->
+            ipaChart.pointIndexedMap[point]!!
+        }
+        when {
+            modeFilteredPhonemes.isEmpty() -> pointFilteredPhonemes
+            pointFilteredPhonemes.isEmpty() -> modeFilteredPhonemes
+            else -> pointFilteredPhonemes.intersect(modeFilteredPhonemes).toList()
+        }
+    }
 
     fun addArticulationPointFilter(newFilter: ArticulationPoint) {
         _model.update {
@@ -68,6 +86,7 @@ class PhonemeFilteringViewModel : ViewModel() {
     }
 
     fun removeSonorityFilter(oldFilter: Sonority) {
+        if (_model.value.selectedSonorityFilters.size < 2) return
         _model.update {
             it.copy(
                 selectedSonorityFilters = it.selectedSonorityFilters.filter { filter ->

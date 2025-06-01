@@ -7,5 +7,5 @@ import dev.gonz.ipachart.domain.Sonority
 data class PhonemeFilteringUIModel(
     val selectedArticulationPointFilters: Set<ArticulationPoint> = emptySet(),
     val selectedArticulationModeFilters: Set<ArticulationMode> = emptySet(),
-    val selectedSonorityFilters: Set<Sonority> = emptySet(),
+    val selectedSonorityFilters: Set<Sonority> = setOf(Sonority.Voiced),
 )
