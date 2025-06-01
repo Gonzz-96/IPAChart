@@ -9,4 +9,8 @@ enum class ArticulationMode {
     LateralFricative,
     Approximant,
     LateralApproximant;
+
+    companion object {
+        operator fun get(index: Int) = ArticulationMode.entries[index]
+    }
 }
