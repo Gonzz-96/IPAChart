@@ -3,6 +3,7 @@ package dev.gonz.ipachart.composable.phonemefiltering
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -13,7 +14,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.gonz.ipachart.composable.ipachart.IPAChartPhoneme
 import dev.gonz.ipachart.domain.IPAChart
-import dev.gonz.ipachart.domain.IPAEntry
 import dev.gonz.ipachart.domain.Sonority
 
 @Composable
@@ -24,7 +24,7 @@ fun PhonemeFilteringScreen(
 ) {
     val model by viewModel.model.collectAsState()
     val phonemes by viewModel.phonemes.collectAsState(initial = emptyList())
-    Column {
+    Column(modifier = modifier.padding(bottom = 80.dp)) {
         Filters(
             model = model,
             onArticulationPointFilterSelected = viewModel::addArticulationPointFilter,
@@ -41,7 +41,8 @@ fun PhonemeFilteringScreen(
                     if (it.voiced != null && it.voiced.isNotEmpty()) {
                         IPAChartPhoneme(
                             modifier = Modifier.fillMaxWidth()
-                                .heightIn(30.dp),
+                                .heightIn(30.dp)
+                                .animateItem(),
                             grapheme = it.voiced,
                             onClick = {},
                         )
@@ -53,7 +54,8 @@ fun PhonemeFilteringScreen(
                     if (it.voiceless != null && it.voiceless.isNotEmpty()) {
                         IPAChartPhoneme(
                             modifier = Modifier.fillMaxWidth()
-                                .heightIn(30.dp),
+                                .heightIn(30.dp)
+                                .animateItem(),
                             grapheme = it.voiceless,
                             onClick = {},
                         )
