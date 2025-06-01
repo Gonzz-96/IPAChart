@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dev.gonz.ipachart.composable.ipachart.IPAChartScreen
+import dev.gonz.ipachart.composable.phonemefiltering.PhonemeFilteringScreen
 import dev.gonz.ipachart.domain.IPAChart
 import dev.gonz.ipachart.domain.IPAChartImpl
 import dev.gonz.ipachart.routing.IPAChartRoute
@@ -22,7 +23,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 fun App() {
     val navController = rememberNavController()
     val ipaChart: IPAChart = remember { IPAChartImpl() }
-    var currentRoute by remember { mutableStateOf<Route>(IPAChartRoute) }
+    var currentRoute by remember { mutableStateOf<Route>(PhonemeFilteringRoute) }
 
     MaterialTheme {
         Scaffold(
@@ -53,12 +54,12 @@ fun App() {
                 }
             }
         ) {
-            NavHost(navController = navController, startDestination = IPAChartRoute) {
+            NavHost(navController = navController, startDestination = PhonemeFilteringRoute) {
                 composable<IPAChartRoute> {
                     IPAChartScreen(ipaChart = ipaChart)
                 }
                 composable<PhonemeFilteringRoute> {
-                    Box(modifier = Modifier.fillMaxSize())
+                    PhonemeFilteringScreen()
                 }
             }
         }
