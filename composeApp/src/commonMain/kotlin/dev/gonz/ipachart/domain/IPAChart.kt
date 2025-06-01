@@ -12,12 +12,8 @@ interface IPAChart {
 
 @Stable
 class IPAChartImpl : IPAChart {
-    override val pointIndexedMap = HashMap<ArticulationPoint, MutableList<IPAEntry>>(
-        initialCapacity = ArticulationPoint.entries.size,
-    )
-    override val modeIndexedMap = HashMap<ArticulationMode, MutableList<IPAEntry>>(
-        initialCapacity = ArticulationMode.entries.size,
-    )
+    override val pointIndexedMap = hashMapOf<ArticulationPoint, MutableList<IPAEntry>>()
+    override val modeIndexedMap = hashMapOf<ArticulationMode, MutableList<IPAEntry>>()
     
     init {
         buildChart()

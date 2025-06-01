@@ -1,5 +1,6 @@
 package dev.gonz.ipachart.composable.ipachart
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -17,21 +18,29 @@ fun IPAChartScreen(
     ipaChart: IPAChart,
     modifier: Modifier = Modifier
 ) {
-    val verticalPagerState = rememberPagerState { ipaChart.modeIndexedMap.size }
-    var horizontalCurrentPage by remember { mutableIntStateOf(0) }
-    val horizontalPagerState = rememberPagerState(initialPage = horizontalCurrentPage) {
-        ipaChart.pointIndexedMap.size
-    }
+    val verticalPagerState = rememberPagerState(
+        pageCount = { ipaChart.modeIndexedMap.size },
+    )
 
-    VerticalPager(
-        state = verticalPagerState,
-        modifier = modifier.fillMaxSize(),
-    ) { verticalPage ->
-        PhonemesCarousel(
-            entries = ipaChart.modeIndexedMap[ArticulationMode[verticalPage]]!!,
-            horizontalPagerState = horizontalPagerState,
-            onHorizontallyScrolled = { horizontalCurrentPage = it },
-        )
+    var horizontalCurrentPage by remember { mutableIntStateOf(0) }
+    val horizontalPagerState = rememberPagerState(
+        initialPage = horizontalCurrentPage,
+        pageCount = {
+            ipaChart.pointIndexedMap.size
+        },
+    )
+
+    Row(modifier = modifier.fillMaxSize()) {
+        VerticalPager(
+            state = verticalPagerState,
+            modifier = Modifier.fillMaxSize(),
+        ) { verticalPage ->
+            PhonemesCarousel(
+                entries = ipaChart.modeIndexedMap[ArticulationMode[verticalPage]]!!,
+                horizontalPagerState = horizontalPagerState,
+                onHorizontallyScrolled = { horizontalCurrentPage = it },
+            )
+        }
     }
 }
 
@@ -42,9 +51,8 @@ private fun PhonemesCarousel(
     onHorizontallyScrolled: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     LaunchedEffect(horizontalPagerState) {
-        snapshotFlow { horizontalPagerState.currentPage }
+        snapshotFlow { horizontalPagerState.settledPage }
             .collect(onHorizontallyScrolled)
     }
 
