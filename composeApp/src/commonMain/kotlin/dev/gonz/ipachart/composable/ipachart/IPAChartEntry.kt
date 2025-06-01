@@ -23,7 +23,7 @@ fun IPAChartEntry(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IPAChartPhoneme(
-            grapheme = entry.notVoiced,
+            grapheme = entry.voiceless,
             onClick = {},
             modifier = Modifier.weight(1F)
                 .padding(vertical = 8.dp)
