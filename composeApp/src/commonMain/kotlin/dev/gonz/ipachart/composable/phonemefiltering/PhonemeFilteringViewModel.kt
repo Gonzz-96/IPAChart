@@ -36,7 +36,6 @@ class PhonemeFilteringViewModel(
         _model.update {
             it.copy(
                 selectedArticulationPointFilters = buildSet {
-                    addAll(it.selectedArticulationPointFilters)
                     add(newFilter)
                 }
             )
@@ -47,7 +46,6 @@ class PhonemeFilteringViewModel(
         _model.update {
             it.copy(
                 selectedArticulationModeFilters = buildSet {
-                    addAll(it.selectedArticulationModeFilters)
                     add(newFilter)
                 }
             )
