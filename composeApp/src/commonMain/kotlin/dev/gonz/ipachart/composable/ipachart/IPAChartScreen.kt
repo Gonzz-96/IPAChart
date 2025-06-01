@@ -2,6 +2,7 @@ package dev.gonz.ipachart.composable.ipachart
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.VerticalPager
@@ -17,6 +18,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
+import dev.gonz.ipachart.domain.ArticulationPoint
 import dev.gonz.ipachart.domain.IPAChart
 
 @Composable
@@ -24,21 +26,22 @@ fun IPAChartScreen(
     ipaChart: IPAChart,
     modifier: Modifier = Modifier
 ) {
-    val verticalPagerState = rememberPagerState { 3 }
+    val verticalPagerState = rememberPagerState { ipaChart.modeIndexedMap.size }
     var horizontalCurrentPage by remember { mutableIntStateOf(0) }
     val horizontalPagerState =
         rememberPagerState(initialPage = horizontalCurrentPage) { 3 }
+
+    val articulationPointEntries =
+        ipaChart.pointIndexedMap[ArticulationPoint[0]]!!
+
     VerticalPager(
         state = verticalPagerState,
         modifier = modifier.fillMaxSize(),
     ) { verticalPage ->
-        HorizontalPagerTest(
-            verticalPage = verticalPage,
-            horizontalPagerState = horizontalPagerState,
-            onHorizontallyScrolled = { newHorizontalPage ->
-                horizontalCurrentPage = newHorizontalPage
-            }
-        )
+        if (verticalPage < articulationPointEntries.size) {
+            val entry = articulationPointEntries[verticalPage]
+            IPAChartEntry(entry = entry, modifier = Modifier.fillMaxWidth())
+        }
     }
 }
 

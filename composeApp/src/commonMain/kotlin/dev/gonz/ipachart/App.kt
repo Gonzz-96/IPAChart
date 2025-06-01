@@ -16,9 +16,6 @@ fun App() {
     val ipaChart: IPAChart = remember { IPAChartImpl() }
 
     MaterialTheme {
-        IPAChartScreen(
-            ipaChart = ipaChart,
-            modifier = Modifier.safeContentPadding(),
-        )
+        IPAChartScreen(ipaChart = ipaChart)
     }
 }

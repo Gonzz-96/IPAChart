@@ -12,4 +12,8 @@ enum class ArticulationPoint {
     Uvular,
     Pharyngeal,
     Glotal;
+
+    companion object {
+        operator fun get(index: Int) = entries[index]
+    }
 }
