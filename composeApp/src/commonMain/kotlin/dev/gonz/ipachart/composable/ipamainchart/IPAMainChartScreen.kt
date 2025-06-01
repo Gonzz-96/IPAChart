@@ -1,12 +1,12 @@
-package dev.gonz.ipachart.composable.ipamainchat
+package dev.gonz.ipachart.composable.ipamainchart
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,10 +16,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
+import dev.gonz.ipachart.domain.IPAChart
 
 @Composable
-fun IPAMainChartScreen(modifier: Modifier = Modifier) {
+fun IPAMainChartScreen(
+    ipaChart: IPAChart,
+    modifier: Modifier = Modifier
+) {
     val verticalPagerState = rememberPagerState { 3 }
     var horizontalCurrentPage by remember { mutableIntStateOf(0) }
     val horizontalPagerState =
@@ -27,8 +31,9 @@ fun IPAMainChartScreen(modifier: Modifier = Modifier) {
     VerticalPager(
         state = verticalPagerState,
         modifier = modifier.fillMaxSize(),
-    ) { page ->
+    ) { verticalPage ->
         HorizontalPagerTest(
+            verticalPage = verticalPage,
             horizontalPagerState = horizontalPagerState,
             onHorizontallyScrolled = { newHorizontalPage ->
                 horizontalCurrentPage = newHorizontalPage
@@ -39,6 +44,7 @@ fun IPAMainChartScreen(modifier: Modifier = Modifier) {
 
 @Composable
 private fun HorizontalPagerTest(
+    verticalPage: Int,
     horizontalPagerState: PagerState,
     onHorizontallyScrolled: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -54,16 +60,12 @@ private fun HorizontalPagerTest(
         modifier = modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
     ) { horizontalPage ->
-        Box(
-            modifier = Modifier.fillMaxSize(0.5F)
-                .background(
-                    color = when (horizontalPage) {
-                        0 -> Color.Red
-                        1 -> Color.Green
-                        2 -> Color.Blue
-                        else -> Color.Black
-                    }
-                ),
-        )
+        Box(modifier = Modifier.fillMaxSize()) {
+            Text(
+                text = "x = $horizontalPage, y = $verticalPage, ɲ",
+                fontSize = 60.sp,
+                modifier = Modifier.fillMaxSize().align(Alignment.Center),
+            )
+        }
     }
 }
