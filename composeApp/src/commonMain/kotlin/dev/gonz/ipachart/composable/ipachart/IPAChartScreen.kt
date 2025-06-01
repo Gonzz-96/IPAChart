@@ -1,4 +1,4 @@
-package dev.gonz.ipachart.composable.ipamainchart
+package dev.gonz.ipachart.composable.ipachart
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.sp
 import dev.gonz.ipachart.domain.IPAChart
 
 @Composable
-fun IPAMainChartScreen(
+fun IPAChartScreen(
     ipaChart: IPAChart,
     modifier: Modifier = Modifier
 ) {
