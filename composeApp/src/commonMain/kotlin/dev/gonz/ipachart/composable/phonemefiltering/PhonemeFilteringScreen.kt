@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import dev.gonz.ipachart.composable.ipachart.IPAChartEntry
 import dev.gonz.ipachart.composable.ipachart.IPAChartPhoneme
 import dev.gonz.ipachart.domain.IPAChart
 import dev.gonz.ipachart.domain.Sonority
@@ -36,32 +37,50 @@ fun PhonemeFilteringScreen(
             modifier = modifier,
         )
         LazyColumn {
-            if (Sonority.Voiced in model.selectedSonorityFilters) {
-                items(phonemes) {
-                    if (it.voiced != null && it.voiced.isNotEmpty()) {
-                        IPAChartPhoneme(
-                            modifier = Modifier.fillMaxWidth()
-                                .heightIn(30.dp)
-                                .animateItem(),
-                            grapheme = it.voiced,
-                            onClick = {},
-                        )
+            items(phonemes) { entry ->
+                when {
+                    model.selectedSonorityFilters.size == 2 &&
+                        (entry.voiceless != null || entry.voiced != null) &&
+                            (entry.voiceless?.isNotEmpty() == true || entry.voiced?.isNotEmpty() == true) -> {
+                                IPAChartEntry(entry = entry, modifier = Modifier.animateItem())
                     }
+
+                    Sonority.Voiced in model.selectedSonorityFilters &&
+                        entry.voiced?.isNotEmpty() == true ->
+                            IPAChartEntry(entry = entry.copy(voiceless = ""), modifier = Modifier.animateItem())
+
+                    Sonority.Voiceless in model.selectedSonorityFilters &&
+                         entry.voiceless?.isNotEmpty() == true ->
+                             IPAChartEntry(entry = entry.copy(voiced = ""), modifier = Modifier.animateItem())
                 }
             }
-            if (Sonority.Voiceless in model.selectedSonorityFilters) {
-                items(phonemes) {
-                    if (it.voiceless != null && it.voiceless.isNotEmpty()) {
-                        IPAChartPhoneme(
-                            modifier = Modifier.fillMaxWidth()
-                                .heightIn(30.dp)
-                                .animateItem(),
-                            grapheme = it.voiceless,
-                            onClick = {},
-                        )
-                    }
-                }
-            }
+
+//            if (Sonority.Voiced in model.selectedSonorityFilters) {
+//                items(phonemes) {
+//                    if (it.voiced != null && it.voiced.isNotEmpty()) {
+//                        IPAChartPhoneme(
+//                            modifier = Modifier.fillMaxWidth()
+//                                .heightIn(30.dp)
+//                                .animateItem(),
+//                            grapheme = it.voiced,
+//                            onClick = {},
+//                        )
+//                    }
+//                }
+//            }
+//            if (Sonority.Voiceless in model.selectedSonorityFilters) {
+//                items(phonemes) {
+//                    if (it.voiceless != null && it.voiceless.isNotEmpty()) {
+//                        IPAChartPhoneme(
+//                            modifier = Modifier.fillMaxWidth()
+//                                .heightIn(30.dp)
+//                                .animateItem(),
+//                            grapheme = it.voiceless,
+//                            onClick = {},
+//                        )
+//                    }
+//                }
+//            }
         }
     }
 }
