@@ -153,8 +153,8 @@ fun solveLateralApproximant(onPoint: ArticulationPoint) = when (onPoint) {
     Alveolar -> IPAEntry("", "l")
     PostAlveolar -> IPAEntry("", "")
     Retroflex -> IPAEntry("", "ɭ")
-    Palatal -> IPAEntry("", "j")
-    Velar -> IPAEntry("", "ɰ")
+    Palatal -> IPAEntry("", "ʎ")
+    Velar -> IPAEntry("", "ʟ")
     Uvular,
     Pharyngeal
         -> IPAEntry("", "")
