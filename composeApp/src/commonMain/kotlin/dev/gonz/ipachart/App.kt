@@ -30,17 +30,6 @@ fun App() {
             bottomBar = {
                 NavigationBar(modifier = Modifier.fillMaxWidth()) {
                     NavigationBarItem(
-                        selected = currentRoute == IPAChartRoute,
-                        onClick = {
-                            if (currentRoute != IPAChartRoute) {
-                                currentRoute = IPAChartRoute
-                                navController.navigate(IPAChartRoute)
-                            }
-                        },
-                        label = { Text("Carta AFI") },
-                        icon = { },
-                    )
-                    NavigationBarItem(
                         selected = currentRoute == PhonemeFilteringRoute,
                         onClick = {
                             if (currentRoute != PhonemeFilteringRoute) {
@@ -49,6 +38,17 @@ fun App() {
                             }
                         },
                         label = { Text("Fonemas") },
+                        icon = { },
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == IPAChartRoute,
+                        onClick = {
+                            if (currentRoute != IPAChartRoute) {
+                                currentRoute = IPAChartRoute
+                                navController.navigate(IPAChartRoute)
+                            }
+                        },
+                        label = { Text("Carta AFI") },
                         icon = { },
                     )
                 }
